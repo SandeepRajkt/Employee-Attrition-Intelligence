@@ -6,3 +6,4 @@ venv/
 employee_models.pkl
 __pycache__/
 *.pyc
+HR_Analytics_Backup.pbix
