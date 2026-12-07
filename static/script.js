@@ -1,239 +1,211 @@
 
-const form = document.getElementById("predictionForm");
+const API_URL = "";
+
+const form = document.getElementById("prediction-form");
 const loading = document.getElementById("loading");
-const resultSection = document.getElementById("resultSection");
-const finalResult = document.getElementById("finalResult");
-const finalResultText = document.getElementById("finalResultText");
-const yesCount = document.getElementById("yesCount");
-const noCount = document.getElementById("noCount");
-const modelResults = document.getElementById("modelResults");
-const predictButton = document.getElementById("predictButton");
-const apiStatus = document.getElementById("apiStatus");
+const results = document.getElementById("prediction-results");
+const predictButton = document.getElementById("predict-button");
 
-const numericFields = [
-    "Age",
-    "Job_Level",
-    "Years_at_Company",
-    "Years_in_Current_Role",
-    "Years_since_Promotion",
-    "Monthly_Hours",
-    "Job_Satisfaction",
-    "Performance_Score",
-    "Work_Life_Balance",
-    "Distance_From_Home",
-    "Previous_Companies",
-    "Training_Hours",
-    "Projects_Completed",
-    "Salary"
-];
 
-const categoryFields = [
-    "Gender",
-    "Education_Level",
-    "Department",
-    "Overtime"
-];
-
-function fillSelect(id, values) {
-    const select = document.getElementById(id);
-    const firstOption = select.options[0];
-
-    select.innerHTML = "";
-    select.appendChild(firstOption);
-
-    values.forEach(value => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value;
-        select.appendChild(option);
-    });
-}
-
-async function loadCategories() {
-    const response = await fetch("/categories");
-
-    if (!response.ok) {
-        throw new Error("Could not load employee categories.");
-    }
-
-    const data = await response.json();
-
-    categoryFields.forEach(field => {
-        if (!Array.isArray(data[field]) || data[field].length === 0) {
-            throw new Error(`No category values received for ${field}.`);
-        }
-
-        fillSelect(field, data[field]);
-    });
-}
-
+// Check API status
 async function checkAPI() {
+    const statusText = document.getElementById("api-status");
+    const statusDot = document.getElementById("status-dot");
+
     try {
-        const response = await fetch("/health");
+        const response = await fetch(`${API_URL}/health`);
 
         if (!response.ok) {
-            throw new Error("API health check failed.");
+            throw new Error("API unavailable");
         }
 
-        const data = await response.json();
-
-        apiStatus.textContent = data.status || "Connected";
-        return true;
+        statusText.textContent = "API Connected";
+        statusDot.style.background = "#35B88C";
 
     } catch (error) {
-        apiStatus.textContent = "Disconnected";
-        console.error(error);
-        return false;
+        statusText.textContent = "API Disconnected";
+        statusDot.style.background = "#C65C58";
     }
 }
 
-function collectEmployeeData() {
-    const data = {};
 
-    numericFields.forEach(field => {
-        const input = document.getElementById(field);
+// Load dropdown categories
+async function loadCategories() {
+    try {
+        const response = await fetch(`${API_URL}/categories`);
 
-        if (input.value.trim() === "") {
-            throw new Error(`Please enter ${field.replaceAll("_", " ")}.`);
+        if (!response.ok) {
+            throw new Error("Unable to load categories");
         }
 
-        data[field] = Number(input.value);
+        const categories = await response.json();
 
-        if (!Number.isFinite(data[field])) {
-            throw new Error(`Please enter a valid number for ${field}.`);
-        }
-    });
+        const dropdownFields = [
+            "Gender",
+            "Education_Level",
+            "Department",
+            "Overtime"
+        ];
 
-    categoryFields.forEach(field => {
-        const value = document.getElementById(field).value;
+        dropdownFields.forEach(field => {
 
-        if (!value) {
-            throw new Error(`Please select ${field.replaceAll("_", " ")}.`);
-        }
+            const dropdown = document.getElementById(field);
 
-        data[field] = value;
-    });
+            if (!dropdown || !categories[field]) {
+                return;
+            }
 
-    return data;
-}
+            categories[field].forEach(value => {
+                const option = document.createElement("option");
 
-async function predictEmployee(employeeData) {
-    const response = await fetch("/predict", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(employeeData)
-    });
+                option.value = value;
+                option.textContent = value;
 
-    const data = await response.json();
+                dropdown.appendChild(option);
+            });
 
-    if (!response.ok || data.status === "error") {
-        throw new Error(data.detail || data.message || "Prediction failed.");
+        });
+
+    } catch (error) {
+        console.error("Category loading error:", error);
+        alert("Unable to load dropdown values. Please check the API.");
     }
-
-    return data;
 }
 
-function displayFinalResult(data) {
+
+// Display prediction results
+function displayResults(data) {
+
+    const finalResult = document.getElementById("final-result");
+    const predictionText = document.getElementById("prediction-result");
+    const description = document.getElementById("prediction-description");
+
     const isLeaving = Number(data.prediction) === 1;
+
+    predictionText.textContent = data.result;
+
+    description.textContent = isLeaving
+        ? "The majority of models predict that this employee is likely to leave."
+        : "The majority of models predict that this employee is likely to stay.";
 
     finalResult.classList.remove("leave", "stay");
     finalResult.classList.add(isLeaving ? "leave" : "stay");
 
-    finalResultText.textContent = isLeaving
-        ? "Likely to Leave"
-        : "Likely to Stay";
-}
+    document.getElementById("yes-count").textContent = data.yes_count;
+    document.getElementById("no-count").textContent = data.no_count;
 
-function displayCounts(data) {
-    yesCount.textContent = data.yes_count ?? 0;
-    noCount.textContent = data.no_count ?? 0;
-}
+    // Individual model results
+    const modelContainer = document.getElementById("model-results");
 
-function displayModelResults(models) {
-    modelResults.innerHTML = "";
+    modelContainer.innerHTML = "";
 
-    Object.entries(models).forEach(([modelName, prediction]) => {
-        const isLeaving = Number(prediction) === 1;
+    Object.entries(data.models).forEach(([modelName, prediction]) => {
 
-        const card = document.createElement("div");
-        card.className = "model-card";
+        const modelCard = document.createElement("div");
+        modelCard.className = "model-card";
 
-        const heading = document.createElement("h4");
-        heading.textContent = modelName
-            .replaceAll("_", " ")
-            .replace(/\b\w/g, char => char.toUpperCase());
+        const predictionLabel = Number(prediction) === 1
+            ? "Likely to Leave"
+            : "Likely to Stay";
 
-        const result = document.createElement("span");
-        result.className = `model-prediction ${isLeaving ? "leave" : "stay"}`;
-        result.textContent = isLeaving ? "LEAVE" : "STAY";
+        const predictionClass = Number(prediction) === 1
+            ? "leave"
+            : "stay";
 
-        card.appendChild(heading);
-        card.appendChild(result);
-        modelResults.appendChild(card);
+        modelCard.innerHTML = `
+            <h4>${modelName}</h4>
+            <span class="model-prediction ${predictionClass}">
+                ${predictionLabel}
+            </span>
+        `;
+
+        modelContainer.appendChild(modelCard);
+
     });
-}
 
-function displayResult(data) {
-    displayFinalResult(data);
-    displayCounts(data);
-    displayModelResults(data.models);
+    results.classList.remove("hidden");
 
-    resultSection.classList.remove("hidden");
-
-    resultSection.scrollIntoView({
+    results.scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 }
 
-form.addEventListener("submit", async event => {
+
+// Submit employee details
+form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    if (!form.reportValidity()) {
-        return;
-    }
+    results.classList.add("hidden");
+    loading.classList.remove("hidden");
 
     predictButton.disabled = true;
-    loading.classList.remove("hidden");
-    resultSection.classList.add("hidden");
+    predictButton.textContent = "Analysing...";
 
     try {
-        const employeeData = collectEmployeeData();
-        const result = await predictEmployee(employeeData);
 
-        displayResult(result);
+        const formData = new FormData(form);
+        const employeeData = {};
+
+        for (const [key, value] of formData.entries()) {
+
+            const element = document.getElementById(key);
+
+            if (element && element.type === "number") {
+                employeeData[key] = Number(value);
+            } else {
+                employeeData[key] = value;
+            }
+
+        }
+
+        const response = await fetch(`${API_URL}/predict`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(employeeData)
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Prediction failed");
+        }
+
+        if (data.status !== "success") {
+            throw new Error("Unexpected prediction response");
+        }
+
+        displayResults(data);
 
     } catch (error) {
+
         console.error("Prediction error:", error);
-        alert(error.message || "Something went wrong. Please try again.");
+
+        alert(`Prediction failed: ${error.message}`);
 
     } finally {
+
         loading.classList.add("hidden");
+
         predictButton.disabled = false;
+        predictButton.innerHTML = 'Predict Attrition <span>→</span>';
+
     }
+
 });
 
-async function initializeApp() {
-    predictButton.disabled = true;
 
-    const connected = await checkAPI();
+// Initialize application
+document.addEventListener("DOMContentLoaded", function() {
 
-    if (!connected) {
-        alert("API connection failed. Please check your FastAPI server.");
-        return;
-    }
+    checkAPI();
+    loadCategories();
 
-    try {
-        await loadCategories();
-        predictButton.disabled = false;
-        console.log("PeopleAI frontend initialized successfully.");
-
-    } catch (error) {
-        console.error(error);
-        alert("Could not initialize employee categories: " + error.message);
-    }
-}
-
-initializeApp();
+});
