@@ -1,160 +1,166 @@
 # Employee Attrition Intelligence Platform
 
-An end-to-end HR Analytics and Machine Learning project that combines employee data analysis, attrition prediction, explainable AI, interactive Power BI dashboards, and a FastAPI web application.
+An end-to-end **HR Analytics and Employee Attrition Prediction Platform** that combines Machine Learning, Explainable AI (SHAP), Power BI dashboards, and FastAPI to help organizations understand employee attrition patterns and identify employees at risk of leaving.
 
-## 📌 Project Overview
+## 🚀 Project Overview
 
-The Employee Attrition Intelligence Platform helps HR teams understand workforce trends, identify employees at risk of leaving, and explore the factors influencing attrition predictions.
+Employee attrition is a major challenge for organizations because it affects workforce stability, recruitment costs, and productivity.
 
-The project integrates:
-- Exploratory Data Analysis (EDA)
-- Data preprocessing and feature engineering
-- Machine Learning classification
-- Employee-level attrition prediction
-- SHAP explainability
-- Interactive Power BI dashboards
-- FastAPI prediction application
+This project develops an intelligent analytics platform that analyzes employee data, predicts attrition risk, explains important prediction factors, and presents actionable insights through an interactive Power BI dashboard and web application.
 
 ## 🎯 Project Objectives
 
-- Analyze employee workforce and attrition patterns.
-- Identify important factors associated with employee attrition.
-- Build and evaluate multiple machine learning classification models.
-- Predict employee attrition using employee information.
+- Analyze employee workforce data and identify attrition patterns.
+- Perform data cleaning, preprocessing, and exploratory data analysis.
+- Build and evaluate multiple Machine Learning classification models.
+- Predict employee attrition using trained models.
 - Explain model predictions using SHAP.
-- Present HR insights through interactive Power BI dashboards.
+- Develop interactive HR analytics dashboards using Power BI.
+- Deploy the prediction model through a FastAPI web application.
 
-## 📊 Dataset
+## 📊 Dataset Information
 
-- **Total records:** 100,000
-- **Input features:** 18
-- **Target variable:** `Attrition`
+- **Dataset:** Employee Analytics Dataset
+- **Records:** 100,000
+- **Features:** 18
+- **Target Variable:** Attrition
 
-Features include:
+The dataset contains employee-related information used to analyze workforce characteristics and predict employee attrition.
 
-`Age`, `Gender`, `Education_Level`, `Job_Level`, `Department`, `Years_at_Company`, `Years_in_Current_Role`, `Years_since_Promotion`, `Monthly_Hours`, `Job_Satisfaction`, `Performance_Score`, `Overtime`, `Work_Life_Balance`, `Distance_From_Home`, `Previous_Companies`, `Training_Hours`, `Projects_Completed`, and `Salary`.
+## 🛠️ Technologies Used
 
-Target interpretation:
-- `0` – Stayed
-- `1` – Left
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Explainable AI | SHAP |
+| Business Intelligence | Power BI |
+| API Development | FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Development Tools | Jupyter Notebook, VS Code, Git, GitHub |
 
-## 🧹 Data Processing and Analysis
+## ⚙️ Project Workflow
 
-Python was used for data cleaning, preprocessing, exploratory analysis, and feature preparation.
-
-Libraries:
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
+1. Data collection and understanding
+2. Data cleaning and preprocessing
+3. Exploratory Data Analysis (EDA)
+4. Feature preparation and model training
+5. Model evaluation and comparison
+6. SHAP-based model explainability
+7. Power BI dashboard development
+8. FastAPI integration
+9. Interactive web application development
 
 ## 🤖 Machine Learning Models
 
-Five classification algorithms were developed and evaluated.
+The following classification algorithms were implemented and evaluated:
+
+- Logistic Regression
+- K-Nearest Neighbors (KNN)
+- Decision Tree
+- Random Forest
+- Support Vector Classifier (SVC)
+
+### Model Performance
 
 | Model | Accuracy |
 |---|---:|
 | Logistic Regression | 65.66% |
-| K-Nearest Neighbors | 58.00% |
+| KNN | 58.00% |
 | Decision Tree | 56.16% |
 | Random Forest | 65.03% |
-| Support Vector Classifier | 65.63% |
+| SVC | 65.63% |
 
-Logistic Regression was selected for the prediction application based on the evaluation results, including its probability prediction capability.
+*Note: Accuracy values are based on the model evaluation results obtained during this project.*
 
-**Note:** Model accuracy is approximately 66%, so predictions should be treated as decision-support information rather than definitive conclusions about employees.
+## 🔍 Explainable AI – SHAP
 
-## 🧠 Explainable AI – SHAP
+SHAP (SHapley Additive exPlanations) was implemented to understand how different employee attributes influence the model's predictions.
 
-SHAP (SHapley Additive exPlanations) was used to understand how individual features influence model predictions.
+### Key Features
 
-Key global features identified:
-1. Overtime
-2. Monthly Hours
-3. Distance From Home
-
-SHAP analysis includes:
-- Global feature importance
+- Global feature importance analysis
 - Individual employee prediction explanations
-- Positive and negative feature contributions
+- Identification of important attrition drivers
+- Improved transparency of Machine Learning predictions
 
-SHAP explains the behavior of the trained model. It does not establish that a feature causes an employee to leave.
+### Important Features Identified
+
+- Overtime
+- Monthly Hours
+- Distance From Home
 
 ## 📈 Power BI Dashboard
 
-The interactive HR Analytics dashboard contains five pages:
+The interactive Power BI report contains five analytical pages.
 
-1. **HR Workforce Overview** – Overall workforce insights and key HR metrics.
-2. **Employee Analytics** – Employee-level and workforce analysis.
-3. **Employee Attrition Risk Analysis** – Attrition patterns and risk categories.
-4. **Model Performance** – Comparison of machine learning model performance.
-5. **Explainable AI – Attrition Drivers** – Global and individual SHAP explanations.
+### 1. HR Workforce Overview
 
-### Dashboard Screenshots
+Provides an overall view of workforce distribution and key HR metrics.
 
-#### 1. HR Workforce Overview
 ![HR Workforce Overview](Screenshots/hr-workforce-overview.png)
 
-#### 2. Employee Analytics
+### 2. Employee Analytics
+
+Analyzes employee characteristics and workforce patterns.
+
 ![Employee Analytics](Screenshots/employee-analytics.png)
 
-#### 3. Employee Attrition Risk Analysis
+### 3. Employee Attrition Risk Analysis
+
+Highlights employee attrition patterns and risk categories.
+
 ![Attrition Risk Analysis](Screenshots/attrition-risk-analysis.png)
 
-#### 4. Model Performance
+### 4. Model Performance
+
+Displays the performance comparison of the implemented Machine Learning models.
+
 ![Model Performance](Screenshots/model-performance.png)
 
-#### 5. Explainable AI – Attrition Drivers
+### 5. SHAP Explainability
+
+Presents the important factors influencing employee attrition predictions.
+
 ![SHAP Explainability](Screenshots/shap-explainability.png)
 
 ## 🌐 FastAPI Web Application
 
-A web application was developed using FastAPI to make employee attrition predictions.
+A web application was developed using FastAPI to integrate the trained Machine Learning models with an interactive frontend.
 
-### Features
-- Employee information input form
-- Machine learning-based attrition prediction
-- Attrition probability display
-- Risk category display
-- API health status
-- Interactive frontend
+### Application Features
 
-### Application Screenshots
+- Interactive homepage
+- Employee information input
+- Attrition prediction
+- Prediction probability
+- Risk classification
+- API health monitoring
+- Interactive API documentation
 
-#### Homepage
+### Homepage
+
 ![Homepage](Screenshots/homepage.png)
 
-#### Prediction Result
+### Prediction Result
+
 ![Prediction Result](Screenshots/prediction-result.png)
 
-#### API Integration
+### API Integration
+
 ![API Integration](Screenshots/api-integration.png)
 
 ### API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Opens the web application |
-| GET | `/health` | Checks API health |
-| GET | `/categories` | Returns available input categories |
-| POST | `/predict` | Predicts employee attrition |
-| GET | `/docs` | Opens Swagger API documentation |
-
-## 🛠️ Technologies Used
-
-| Category | Tools |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Explainable AI | SHAP |
-| Database / Querying | SQL |
-| Business Intelligence | Power BI, DAX, Power Query |
-| Backend | FastAPI |
-| Frontend | HTML, CSS, JavaScript |
-| Development | Jupyter Notebook, VS Code, Git, GitHub |
+| GET | `/` | Homepage |
+| GET | `/health` | API health status |
+| GET | `/categories` | Retrieve categorical options |
+| POST | `/predict` | Predict employee attrition |
+| GET | `/docs` | Interactive API documentation |
 
 ## 📁 Project Structure
 
@@ -176,73 +182,97 @@ Employee-Attrition-Intelligence/
 │   └── SHAP_Individual_Employee.csv
 │
 ├── Screenshots/
-│   ├── homepage.png
-│   ├── prediction-result.png
-│   ├── api-integration.png
 │   ├── hr-workforce-overview.png
 │   ├── employee-analytics.png
 │   ├── attrition-risk-analysis.png
 │   ├── model-performance.png
-│   └── shap-explainability.png
+│   ├── shap-explainability.png
+│   ├── homepage.png
+│   ├── prediction-result.png
+│   └── api-integration.png
 │
 ├── static/
-│   ├── script.js
-│   └── style.css
+│   ├── style.css
+│   └── script.js
 │
 ├── templates/
 │   └── index.html
 │
 ├── main.py
-├── Employee_Analytics_data.csv
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── Employee_Analytics_data.csv
+└── README.md
 ```
 
-The trained model file `employee_models.pkl` is excluded from this repository because of its large size (approximately 283 MB). It must be placed in the project root before running the application.
+## 💻 Installation and Setup
 
-## ⚙️ Run Locally
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/SandeepRajkt/Employee-Attrition-Intelligence.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd Employee-Attrition-Intelligence
 ```
 
-### 2. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+### 4. Activate the Virtual Environment
+
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Add the trained model
+### 6. Add the Trained Model File
 
-Place `employee_models.pkl` in the project root, alongside `main.py`.
+The trained model file `employee_models.pkl` is excluded from GitHub because of its large size.
 
-### 5. Start the FastAPI application
+Place the file in the project root directory, alongside `main.py`, before starting the application.
+
+### 7. Run the FastAPI Application
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-### 6. Open the application
+### 8. Access the Application
 
-- Web application: http://127.0.0.1:8000
-- API documentation: http://127.0.0.1:8000/docs
-- Health check: http://127.0.0.1:8000/health
+- **Web Application:** http://127.0.0.1:8000
+- **API Documentation:** http://127.0.0.1:8000/docs
+- **Health Check:** http://127.0.0.1:8000/health
+
+## 💡 Key Highlights
+
+- End-to-end HR analytics solution
+- Multiple Machine Learning model implementations
+- Employee attrition prediction
+- SHAP-based explainable AI
+- Interactive Power BI dashboards
+- FastAPI-based model deployment
+- User-friendly web interface
+
+## 🔮 Future Enhancements
+
+- Integration with live HR databases
+- Advanced employee retention recommendations
+- Automated HR reporting
+- Model performance monitoring
+- Cloud-based deployment
 
 ## 👨‍💻 Author
 
@@ -255,5 +285,3 @@ B.Tech – Information Technology
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
-
-**Disclaimer:** This project is developed for educational and analytical purposes. Attrition predictions should not be used as the sole basis for employment-related decisions.
