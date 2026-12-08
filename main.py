@@ -8,6 +8,7 @@ from pydantic import BaseModel
 import pickle
 import pandas as pd
 import os
+from huggingface_hub import hf_hub_download
 
 
 # =========================================================
@@ -27,10 +28,8 @@ app = FastAPI(
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-MODEL_PATH = os.path.join(
-    BASE_DIR,
-    "employee_models.pkl"
-)
+MODEL_REPO = "Sandeep-KT/employee-attrition-model"
+MODEL_FILENAME = "employee_models.pkl"
 
 TEMPLATE_DIR = os.path.join(
     BASE_DIR,
@@ -59,11 +58,33 @@ templates = Jinja2Templates(
 
 
 # =========================================================
-# LOAD PICKLE
+# DOWNLOAD MODEL FROM HUGGING FACE
 # =========================================================
+
+HF_TOKEN = os.getenv("HF_TOKEN")
+
+if HF_TOKEN:
+    MODEL_PATH = hf_hub_download(
+        repo_id=MODEL_REPO,
+        filename=MODEL_FILENAME,
+        token=HF_TOKEN
+    )
+else:
+    # Local development fallback
+    MODEL_PATH = os.path.join(
+        BASE_DIR,
+        MODEL_FILENAME
+    )
+
+if not os.path.exists(MODEL_PATH):
+    raise FileNotFoundError(
+        "Employee model file not found."
+    )
 
 with open(MODEL_PATH, "rb") as file:
     model_data = pickle.load(file)
+
+print("Employee models loaded successfully!")
 
 
 # =========================================================
