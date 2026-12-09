@@ -54,7 +54,16 @@ templates = Jinja2Templates(
 # DOWNLOAD MODEL FROM HUGGING FACE
 # =========================================================
 
-MODEL_PATH = os.path.join(BASE_DIR, MODEL_FILENAME)
+HF_TOKEN = os.getenv("HF_TOKEN")
+
+if HF_TOKEN:
+    MODEL_PATH = hf_hub_download(
+        repo_id=MODEL_REPO,
+        filename=MODEL_FILENAME,
+        token=HF_TOKEN
+    )
+else:
+    MODEL_PATH = os.path.join(BASE_DIR, MODEL_FILENAME)
 
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(
