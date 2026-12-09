@@ -8,7 +8,21 @@ from pydantic import BaseModel
 import joblib
 import pandas as pd
 import os
+
 from huggingface_hub import hf_hub_download
+
+
+# =========================================================
+# PATHS AND CONFIGURATION
+# =========================================================
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_REPO = "Sandeep-KT/employee-attrition-model"
+MODEL_FILENAME = "employee_models_optimized.pkl"
+
+TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
+STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 
 # =========================================================
@@ -23,16 +37,25 @@ app = FastAPI(
 
 
 # =========================================================
-# PATHS
+# MODEL VARIABLES
 # =========================================================
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_data = None
 
-MODEL_REPO = "Sandeep-KT/employee-attrition-model"
-MODEL_FILENAME = "employee_models_optimized.pkl"
+model_log = None
+model_knn = None
+model_tree = None
+model_ran = None
+model_svc = None
 
-TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
-STATIC_DIR = os.path.join(BASE_DIR, "static")
+sc = None
+
+l1 = None
+l2 = None
+l3 = None
+l4 = None
+
+feature_columns = None
 
 
 # =========================================================
@@ -51,67 +74,83 @@ templates = Jinja2Templates(
 
 
 # =========================================================
-# DOWNLOAD MODEL FROM HUGGING FACE
+# DOWNLOAD AND LOAD MODELS AT STARTUP
 # =========================================================
 
-HF_TOKEN = os.getenv("HF_TOKEN")
+@app.on_event("startup")
+async def load_employee_models():
 
-if HF_TOKEN:
-    MODEL_PATH = hf_hub_download(
-        repo_id=MODEL_REPO,
-        filename=MODEL_FILENAME,
-        token=HF_TOKEN
-    )
-else:
-    MODEL_PATH = os.path.join(BASE_DIR, MODEL_FILENAME)
+    global model_data
+    global model_log, model_knn, model_tree
+    global model_ran, model_svc
+    global sc
+    global l1, l2, l3, l4
+    global feature_columns
 
-if not os.path.exists(MODEL_PATH):
-    raise FileNotFoundError(
-        f"Employee model file not found: {MODEL_PATH}"
-    )
+    print("======================================")
+    print("Starting Employee Attrition Intelligence")
+    print("Downloading employee model...")
+    print("======================================")
 
-# Load compressed Joblib model bundle
-model_data = joblib.load(MODEL_PATH)
+    HF_TOKEN = os.getenv("HF_TOKEN")
 
-print("Employee models loaded successfully!")
+    if HF_TOKEN:
 
+        MODEL_PATH = hf_hub_download(
+            repo_id=MODEL_REPO,
+            filename=MODEL_FILENAME,
+            token=HF_TOKEN
+        )
 
-# =========================================================
-# LOAD MODELS
-# =========================================================
+    else:
 
-model_log = model_data["logistic_regression"]
-model_knn = model_data["knn"]
-model_tree = model_data["decision_tree"]
-model_ran = model_data["random_forest"]
-model_svc = model_data["svc"]
+        MODEL_PATH = os.path.join(
+            BASE_DIR,
+            MODEL_FILENAME
+        )
 
+    if not os.path.exists(MODEL_PATH):
 
-# =========================================================
-# LOAD PREPROCESSING
-# =========================================================
+        raise FileNotFoundError(
+            f"Employee model file not found: {MODEL_PATH}"
+        )
 
-sc = model_data["scaler"]
+    print("Loading optimized Joblib model bundle...")
 
-l1 = model_data["label_encoder_gender"]
-l2 = model_data["label_encoder_education"]
-l3 = model_data["label_encoder_department"]
-l4 = model_data["label_encoder_overtime"]
+    model_data = joblib.load(MODEL_PATH)
 
+    # ---------------------------------------------
+    # LOAD CLASSIFICATION MODELS
+    # ---------------------------------------------
 
-# =========================================================
-# FEATURES
-# =========================================================
+    model_log = model_data["logistic_regression"]
+    model_knn = model_data["knn"]
+    model_tree = model_data["decision_tree"]
+    model_ran = model_data["random_forest"]
+    model_svc = model_data["svc"]
 
-feature_columns = model_data["feature_columns"]
+    # ---------------------------------------------
+    # LOAD PREPROCESSING COMPONENTS
+    # ---------------------------------------------
 
+    sc = model_data["scaler"]
 
-print("======================================")
-print("Employee Analytics AI")
-print("Joblib loaded successfully!")
-print("Number of features:", len(feature_columns))
-print("Random Forest trees:", len(model_ran.estimators_))
-print("======================================")
+    l1 = model_data["label_encoder_gender"]
+    l2 = model_data["label_encoder_education"]
+    l3 = model_data["label_encoder_department"]
+    l4 = model_data["label_encoder_overtime"]
+
+    # ---------------------------------------------
+    # LOAD FEATURES
+    # ---------------------------------------------
+
+    feature_columns = model_data["feature_columns"]
+
+    print("======================================")
+    print("Employee models loaded successfully!")
+    print("Number of features:", len(feature_columns))
+    print("Random Forest trees:", len(model_ran.estimators_))
+    print("======================================")
 
 
 # =========================================================
@@ -161,6 +200,12 @@ async def home(request: Request):
 @app.get("/health")
 async def health():
 
+    if model_data is None:
+
+        return {
+            "status": "Models are loading"
+        }
+
     return {
         "status": "API is running",
         "models": [
@@ -181,6 +226,12 @@ async def health():
 @app.get("/categories")
 async def categories():
 
+    if model_data is None:
+
+        return {
+            "status": "Models are loading"
+        }
+
     return {
         "Gender": l1.classes_.tolist(),
         "Education_Level": l2.classes_.tolist(),
@@ -195,6 +246,13 @@ async def categories():
 
 @app.post("/predict")
 async def predict_employee(data: EmployeeData):
+
+    if model_data is None:
+
+        return {
+            "status": "error",
+            "message": "Models are not loaded yet."
+        }
 
     try:
 
@@ -220,13 +278,11 @@ async def predict_employee(data: EmployeeData):
             [input_data["Overtime"]]
         )[0]
 
-
         # ---------------------------------------------
         # DATAFRAME
         # ---------------------------------------------
 
         df = pd.DataFrame([input_data])
-
 
         # ---------------------------------------------
         # EXACT FEATURE ORDER
@@ -234,16 +290,14 @@ async def predict_employee(data: EmployeeData):
 
         df = df[feature_columns]
 
-
         # ---------------------------------------------
-        # SCALE
+        # SCALING
         # ---------------------------------------------
 
         df_scaled = sc.transform(df)
 
-
         # ---------------------------------------------
-        # PREDICTIONS
+        # FIVE MODEL PREDICTIONS
         # ---------------------------------------------
 
         predictions = {
@@ -264,9 +318,8 @@ async def predict_employee(data: EmployeeData):
                 int(model_svc.predict(df_scaled)[0])
         }
 
-
         # ---------------------------------------------
-        # COUNT
+        # MAJORITY VOTING
         # ---------------------------------------------
 
         yes_count = sum(
@@ -278,7 +331,6 @@ async def predict_employee(data: EmployeeData):
             value == 0
             for value in predictions.values()
         )
-
 
         # ---------------------------------------------
         # FINAL RESULT
@@ -293,7 +345,6 @@ async def predict_employee(data: EmployeeData):
 
             final_prediction = 0
             final_result = "Likely to Stay"
-
 
         # ---------------------------------------------
         # RESPONSE
@@ -313,7 +364,6 @@ async def predict_employee(data: EmployeeData):
 
             "models": predictions
         }
-
 
     except Exception as e:
 
