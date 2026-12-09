@@ -1,112 +1,153 @@
 # Employee Attrition Intelligence Platform
 
-An end-to-end **HR Analytics and Employee Attrition Prediction Platform** that combines Machine Learning, Explainable AI (SHAP), Power BI dashboards, and FastAPI to help organizations analyze workforce trends and identify employees at risk of leaving.
+An end-to-end **HR Analytics and Employee Attrition Prediction Platform** that combines Machine Learning, Explainable AI (SHAP), Power BI dashboards, and FastAPI to help organizations analyze workforce trends and identify employees who may be at risk of leaving.
+
+The platform integrates five Machine Learning classification models through a majority-voting mechanism and provides individual prediction insights, model confidence information, and SHAP-based explanations through an interactive web application.
+
+---
 
 ## 🚀 Live Application
 
 | Resource | Link |
 |---|---|
-| Web Application | https://employee-attrition-intelligence-351j.onrender.com |
-| API Documentation | https://employee-attrition-intelligence-351j.onrender.com/docs |
-| API Health Check | https://employee-attrition-intelligence-351j.onrender.com/health |
-| GitHub Repository | https://github.com/SandeepRajkt/Employee-Attrition-Intelligence |
-| Hugging Face Model | https://huggingface.co/Sandeep-KT/employee-attrition-model |
+| Web Application | [Live Application](https://employee-attrition-intelligence-351j.onrender.com/) |
+| API Documentation | [Swagger UI](https://employee-attrition-intelligence-351j.onrender.com/docs) |
+| API Health Check | [Health Endpoint](https://employee-attrition-intelligence-351j.onrender.com/health) |
+| GitHub Repository | [Employee Attrition Intelligence](https://github.com/SandeepRajkt/Employee-Attrition-Intelligence) |
+| Hugging Face Model | [Model Repository](https://huggingface.co/Sandeep-KT/employee-attrition-model) |
 
-*Note: The Hugging Face model repository is private and requires authorized access.*
+**Note:** The Hugging Face model repository is private and requires authorized access.
+
+---
 
 ## 📌 Project Overview
 
-Employee attrition is a major challenge for organizations because it affects workforce stability, recruitment costs, employee productivity, and business performance.
+Employee attrition is an important organizational challenge that can affect workforce stability, recruitment expenses, employee productivity, and overall business performance.
 
-This project develops an integrated HR analytics platform that analyzes employee data, identifies workforce patterns, predicts employee attrition, and explains important prediction factors.
+This project develops an integrated HR analytics platform that analyzes employee information, identifies workforce patterns, predicts employee attrition, and explains important factors influencing individual predictions.
 
-The platform combines predictive Machine Learning models, SHAP-based explainability, interactive Power BI dashboards, and a FastAPI web application to provide data-driven insights for HR decision-making.
+The platform combines:
+
+- Exploratory Data Analysis (EDA)
+- Multiple Machine Learning classification algorithms
+- Majority-voting ensemble prediction
+- SHAP-based Explainable AI
+- Interactive Power BI dashboards
+- FastAPI-based prediction services
+- Cloud deployment
+
+The objective is to provide HR professionals and business stakeholders with additional analytical insights to support workforce planning and employee retention strategies.
+
+---
 
 ## 🎯 Project Objectives
 
 - Analyze employee workforce data and identify attrition patterns.
 - Perform data cleaning, preprocessing, and exploratory data analysis.
-- Build and evaluate multiple Machine Learning classification models.
-- Predict employee attrition using trained models.
-- Combine model predictions using majority voting.
+- Develop and evaluate multiple Machine Learning classification models.
+- Predict whether an employee is likely to stay or leave.
+- Combine individual model predictions using majority voting.
 - Explain prediction factors using SHAP.
 - Develop interactive HR analytics dashboards using Power BI.
-- Deploy the prediction system through a FastAPI web application.
+- Build a web application using FastAPI.
+- Deploy the application and optimized ML model using cloud platforms.
+
+---
 
 ## 📊 Dataset Information
 
 | Attribute | Description |
 |---|---|
 | Dataset | Employee Analytics Dataset |
-| Records | 100,000 |
+| Total Records | 100,000 |
 | Input Features | 18 |
 | Target Variable | Attrition |
 | Problem Type | Binary Classification |
 
-The dataset contains employee-related information, including:
+### Features Used
 
-- Age and demographic information
-- Education level and job level
-- Department
-- Years at company
-- Years in current role
-- Years since promotion
-- Monthly working hours
-- Job satisfaction
-- Performance score
-- Overtime
-- Work-life balance
-- Distance from home
-- Previous companies
-- Training hours
-- Projects completed
-- Salary
+The dataset contains 18 employee-related input features:
+
+| No. | Feature | Description |
+|---:|---|---|
+| 1 | Age | Employee age |
+| 2 | Gender | Employee gender |
+| 3 | Education_Level | Education qualification |
+| 4 | Job_Level | Organizational job level |
+| 5 | Department | Employee department |
+| 6 | Years_at_Company | Total years at the company |
+| 7 | Years_in_Current_Role | Experience in current role |
+| 8 | Years_since_Promotion | Time since last promotion |
+| 9 | Monthly_Hours | Monthly working hours |
+| 10 | Job_Satisfaction | Employee job satisfaction |
+| 11 | Performance_Score | Employee performance score |
+| 12 | Overtime | Overtime status |
+| 13 | Work_Life_Balance | Work-life balance score |
+| 14 | Distance_From_Home | Distance from workplace |
+| 15 | Previous_Companies | Number of previous companies |
+| 16 | Training_Hours | Employee training hours |
+| 17 | Projects_Completed | Number of completed projects |
+| 18 | Salary | Employee salary |
 
 The target variable, `Attrition`, represents whether an employee has left the organization.
+
+---
 
 ## 🛠️ Technologies Used
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Data Analysis | Pandas, NumPy |
 | Data Visualization | Matplotlib, Seaborn |
 | Machine Learning | Scikit-learn |
 | Explainable AI | SHAP |
 | Business Intelligence | Power BI |
-| API Development | FastAPI |
-| Frontend | HTML, CSS, JavaScript |
+| Backend Development | FastAPI |
+| Frontend Development | HTML, CSS, JavaScript |
 | Model Serialization | Pickle |
-| Model Hosting | Hugging Face |
+| Model Hosting | Hugging Face Hub |
 | Application Hosting | Render |
-| Development Tools | Jupyter Notebook, VS Code, Git, GitHub |
+| Development Environment | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
+
+---
 
 ## ⚙️ Project Workflow
 
-1. Dataset collection and understanding
-2. Data cleaning and preprocessing
-3. Exploratory Data Analysis (EDA)
-4. Feature preparation and encoding
-5. Feature scaling and model training
-6. Model evaluation and comparison
-7. Model optimization
-8. SHAP-based model explainability
-9. Power BI dashboard development
-10. FastAPI integration
-11. Interactive web application development
-12. Cloud deployment
+The complete project follows an end-to-end Machine Learning development workflow.
+
+1. Dataset collection and understanding.
+2. Data cleaning and preprocessing.
+3. Exploratory Data Analysis (EDA).
+4. Feature preparation and encoding.
+5. Feature scaling.
+6. Machine Learning model training.
+7. Model evaluation and comparison.
+8. Model optimization.
+9. SHAP-based explainability integration.
+10. Power BI dashboard development.
+11. FastAPI backend development.
+12. Interactive frontend integration.
+13. Cloud deployment and testing.
+
+---
 
 ## 🤖 Machine Learning Models
 
-Five classification algorithms were implemented and evaluated:
+Five classification algorithms were implemented and evaluated to predict employee attrition.
 
-1. Logistic Regression
-2. K-Nearest Neighbors (KNN)
-3. Decision Tree
-4. Random Forest
-5. Support Vector Classifier (SVC)
+### Models Implemented
+
+1. **Logistic Regression** – A classification algorithm that estimates the probability of an employee leaving the organization.
+2. **K-Nearest Neighbors (KNN)** – Predicts employee attrition based on similarities with nearby data points.
+3. **Decision Tree** – Uses decision rules based on employee attributes to classify attrition.
+4. **Random Forest** – Combines multiple decision trees to generate predictions.
+5. **Support Vector Classifier (SVC)** – Uses a decision boundary to classify employee attrition.
 
 ### Model Performance
+
+The following are the recorded model evaluation results.
 
 | Model | Accuracy |
 |---|---:|
@@ -116,79 +157,108 @@ Five classification algorithms were implemented and evaluated:
 | Random Forest (Optimized) | 65.60% |
 | SVC | 65.63% |
 
-*Note: These values represent the recorded model evaluation results. The optimized Random Forest result reflects the optimized deployment model.*
+**Note:** These values represent the recorded evaluation results. The optimized Random Forest result corresponds to the optimized deployment model.
 
-### Ensemble Prediction
+### Majority Voting Mechanism
 
-The application uses a majority voting approach to combine predictions from all five classification models.
+The application combines predictions from all five classification models using majority voting.
 
-Each model generates an individual prediction:
+Each model independently predicts one of two classes:
 
-- Logistic Regression
-- KNN
-- Decision Tree
-- Random Forest
-- SVC
+- `1` – Likely to Leave
+- `0` – Not Likely to Leave
 
-The final prediction is determined by the majority decision:
+The final prediction is determined by the majority decision.
 
-- **Likely to Leave:** More than half of the models predict attrition.
-- **Not Likely to Leave:** More than half of the models predict no attrition.
+**Example:**
 
-This approach combines the predictions of multiple classifiers into one final result.
+| Model | Prediction |
+|---|---|
+| Logistic Regression | Stay |
+| KNN | Leave |
+| Decision Tree | Leave |
+| Random Forest | Stay |
+| SVC | Leave |
+
+**Final Result: Likely to Leave**
+
+Three out of five models predict attrition, so the final result is Likely to Leave.
+
+This approach combines multiple classifiers into a single prediction result.
+
+---
 
 ## 🔍 Explainable AI – SHAP
 
-SHAP (SHapley Additive exPlanations) was implemented to understand how employee attributes influence Machine Learning predictions.
+SHAP (SHapley Additive exPlanations) is integrated into the application to improve the interpretability of Machine Learning predictions.
 
-### Key Features
+It helps explain how individual employee attributes influence the Random Forest model's prediction.
 
-- Global feature importance analysis
-- Individual employee prediction explanations
-- Identification of important attrition-related factors
-- Improved transparency of Machine Learning predictions
+### SHAP Implementation
+
+- Uses the trained Random Forest classifier.
+- Explains the model output for the Likely to Leave class.
+- Calculates the contribution of individual employee features.
+- Identifies features pushing the prediction towards leaving or staying.
+- Displays the most influential features for an individual employee.
 
 ### Important Features Identified
+
+Some of the features highlighted in the SHAP analysis include:
 
 - Overtime
 - Monthly Hours
 - Distance From Home
+- Training Hours
+- Years Since Promotion
+- Age
+- Work-Life Balance
 
-SHAP analysis helps interpret model behavior and understand which employee characteristics contribute to predictions.
+### Understanding SHAP Values
+
+| SHAP Value | Interpretation |
+|---|---|
+| Positive | Pushes the Random Forest prediction towards Likely to Leave |
+| Negative | Pushes the Random Forest prediction towards Not Likely to Leave |
+| Near Zero | Has relatively little influence on that individual prediction |
+
+**Important:** SHAP explains the Random Forest model's output, not the final majority-voting result. SHAP values represent model contributions, not probabilities or proof of causation.
+
+### SHAP Explanation Screenshot
+
+![SHAP Explanation](Screenshots/SHAP%20Explanation%20Web.png)
+
+---
 
 ## 📈 Power BI Dashboard
 
-The interactive Power BI report contains five analytical pages.
+An interactive Power BI dashboard was developed to analyze workforce information and present important HR metrics.
+
+The report contains five analytical pages.
 
 ### 1. HR Workforce Overview
 
-Provides an overall view of workforce distribution and key HR metrics.
-
-![HR Workforce Overview](Screenshots/hr-workforce-overview.png)
+Provides an overall view of workforce distribution and important HR metrics.
 
 ### 2. Employee Analytics
 
-Analyzes employee characteristics and workforce patterns.
-
-![Employee Analytics](Screenshots/employee-analytics.png)
+Analyzes employee characteristics, demographics, and workforce patterns.
 
 ### 3. Employee Attrition Risk Analysis
 
-Highlights employee attrition patterns and risk categories.
-
-![Attrition Risk Analysis](Screenshots/attrition-risk-analysis.png)
+Highlights employee attrition patterns and risk-related workforce segments.
 
 ### 4. Model Performance
 
 Displays the performance comparison of the implemented Machine Learning models.
 
-![Model Performance](Screenshots/model-performance.png)
-
 ### 5. SHAP Explainability
 
-Presents important factors influencing employee attrition predictions.
+Presents important features influencing employee attrition predictions.
 
-![SHAP Explainability](Screenshots/shap-explainability.png)
+**Power BI Report:** `powerbi/HR_Analytics.pbix`
+
+---
 
 ## 🌐 FastAPI Web Application
 
@@ -196,50 +266,67 @@ A web application was developed using FastAPI to integrate the trained Machine L
 
 ### Application Features
 
-- Interactive homepage
-- Employee information input
-- Employee attrition prediction
-- Prediction result and probability information
-- Risk classification
-- Five-model prediction comparison
-- Majority voting mechanism
-- API health monitoring
-- Interactive API documentation
+- Interactive homepage.
+- Employee information input form.
+- Employee attrition prediction.
+- Final prediction result.
+- Individual model predictions.
+- Majority-voting mechanism.
+- Model confidence information where supported.
+- Highest-confidence model information.
+- SHAP-based feature explanations.
+- API health monitoring.
+- Interactive Swagger API documentation.
 
 ### Application Screenshots
 
-**Homepage**
+**1. Homepage**
 
-![Homepage](Screenshots/homepage.png)
+![Application Homepage](Screenshots/Homepage%20(2).png)
 
-**Prediction Result**
+**2. Homepage – Employee Input Interface**
+
+![Employee Input Interface](Screenshots/Homepage2.png)
+
+**3. Prediction Result**
 
 ![Prediction Result](Screenshots/prediction-result.png)
 
-**API Integration**
+**4. SHAP Explanation**
 
-![API Integration](Screenshots/api-integration.png)
+![SHAP Explanation](Screenshots/SHAP%20Explanation%20Web.png)
 
-### API Endpoints
+**5. Swagger API Documentation**
+
+![Swagger API Documentation](Screenshots/Swagger%20API.png)
+
+---
+
+## 🔗 API Endpoints
+
+The FastAPI application provides the following endpoints:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Application homepage |
-| GET | `/health` | API health status |
-| GET | `/categories` | Retrieve categorical options |
-| POST | `/predict` | Predict employee attrition |
-| GET | `/docs` | Interactive API documentation |
+| GET | `/` | Displays the application homepage |
+| GET | `/health` | Returns API health status |
+| GET | `/categories` | Retrieves categorical input options |
+| POST | `/predict` | Predicts employee attrition |
+| GET | `/docs` | Opens interactive Swagger documentation |
 
-### Prediction Response
+### Prediction API Response
 
-The prediction endpoint returns:
+The `/predict` endpoint provides:
 
-- Final prediction
-- Attrition result
-- Number of models predicting each class
-- Individual predictions from all five models
+- Final attrition prediction.
+- Prediction result.
+- Number of models predicting each class.
+- Individual model predictions.
+- Model confidence information where supported.
+- Highest-confidence model details.
+- SHAP explanation when available.
 
-Example response:
+### Example Response
 
 ```json
 {
@@ -258,6 +345,10 @@ Example response:
 }
 ```
 
+*The response above is an illustrative example of the prediction structure.*
+
+---
+
 ## ☁️ Deployment Architecture
 
 The application uses a cloud-based deployment architecture.
@@ -265,30 +356,35 @@ The application uses a cloud-based deployment architecture.
 | Component | Platform |
 |---|---|
 | Web Application and API | Render |
-| Optimized ML Model Hosting | Hugging Face |
+| Optimized ML Model Hosting | Hugging Face Hub |
 | Source Code Management | GitHub |
 
 ### Model Optimization
 
 The original trained model bundle was approximately 283 MB.
 
-To support deployment within the available memory limits, the Random Forest model was optimized by reducing its complexity.
+To support deployment within available resource limits, the Random Forest model was optimized by reducing its complexity.
 
 The optimized model bundle is approximately 26.87 MB.
 
-The optimized bundle retains all five classification models and the required preprocessing components.
+The optimized bundle retains the five classification models and the required preprocessing components.
 
 ### Deployment Workflow
 
 1. The application is deployed on Render.
-2. The optimized model bundle is hosted on Hugging Face.
+2. The optimized model bundle is hosted on Hugging Face Hub.
 3. The application downloads the model bundle using authorized Hugging Face access.
 4. Employee information is submitted through the web interface.
-5. All five models generate predictions.
+5. The five classification models generate individual predictions.
 6. Majority voting determines the final attrition result.
-7. The result is returned to the web application.
+7. SHAP generates an explanation using the Random Forest model.
+8. The results are returned to the frontend and displayed to the user.
+
+---
 
 ## 📁 Project Structure
+
+The main project files and folders are organized as follows:
 
 ```text
 Employee-Attrition-Intelligence/
@@ -313,14 +409,11 @@ Employee-Attrition-Intelligence/
 │   └── SHAP_Individual_Employee.csv
 │
 ├── Screenshots/
-│   ├── hr-workforce-overview.png
-│   ├── employee-analytics.png
-│   ├── attrition-risk-analysis.png
-│   ├── model-performance.png
-│   ├── shap-explainability.png
-│   ├── homepage.png
+│   ├── Homepage (2).png
+│   ├── Homepage2.png
 │   ├── prediction-result.png
-│   └── api-integration.png
+│   ├── SHAP Explanation Web.png
+│   └── Swagger API.png
 │
 ├── static/
 │   ├── style.css
@@ -332,10 +425,15 @@ Employee-Attrition-Intelligence/
 ├── main.py
 ├── requirements.txt
 ├── Employee_Analytics_data.csv
+├── EMPLOYEE ATTRITION INTELLIGENCE.docx
 └── README.md
 ```
 
+---
+
 ## 💻 Installation and Setup
+
+Follow these steps to run the project locally.
 
 ### 1. Clone the Repository
 
@@ -357,10 +455,10 @@ python -m venv venv
 
 ### 4. Activate the Virtual Environment
 
-**Windows:**
+**Windows PowerShell:**
 
 ```powershell
-venv\Scripts\activate
+venv\Scripts\Activate.ps1
 ```
 
 ### 5. Install Dependencies
@@ -369,21 +467,19 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 6. Configure the Machine Learning Model
+### 6. Configure Hugging Face Access
 
-The optimized model bundle is hosted in a private Hugging Face repository and is excluded from the GitHub repository.
+The optimized model bundle is hosted in a private Hugging Face repository.
 
-For local execution, configure your Hugging Face access token:
+Configure an authorized Hugging Face access token before starting the application.
 
-**PowerShell:**
+**Windows PowerShell:**
 
 ```powershell
 $env:HF_TOKEN="your_hugging_face_token"
 ```
 
-Use an authorized token with access to the private model repository.
-
-Alternatively, the application supports a local model file named `employee_models.pkl` in the project root when using its local fallback configuration.
+Do not commit your Hugging Face token or other credentials to GitHub.
 
 ### 7. Run the FastAPI Application
 
@@ -399,27 +495,52 @@ python -m uvicorn main:app --reload
 | API Documentation | http://127.0.0.1:8000/docs |
 | Health Check | http://127.0.0.1:8000/health |
 
+---
+
 ## 💡 Key Highlights
 
-- End-to-end HR analytics and attrition prediction platform
-- Analysis of 100,000 employee records
-- Five Machine Learning classification algorithms
-- Optimized Random Forest model
-- Majority voting-based ensemble prediction
-- SHAP-based explainable AI
-- Five-page interactive Power BI dashboard
-- FastAPI-based prediction service
-- Cloud-hosted optimized model bundle
-- Live web application deployment
+- End-to-end HR analytics and employee attrition prediction platform.
+- Analysis of 100,000 employee records.
+- 18 employee input features.
+- Five Machine Learning classification algorithms.
+- Optimized Random Forest model.
+- Majority-voting ensemble prediction.
+- SHAP-based Explainable AI integration.
+- Individual employee prediction explanations.
+- Model confidence reporting.
+- Five-page interactive Power BI dashboard.
+- FastAPI-based prediction service.
+- HTML, CSS, and JavaScript frontend.
+- Cloud-hosted optimized ML model.
+- Live application deployment.
+
+---
+
+## ⚠️ Limitations and Responsible Use
+
+- Model predictions depend on the quality and representativeness of the training dataset.
+- Model accuracy does not guarantee correct predictions for every employee.
+- SHAP explanations describe model behavior and should not be interpreted as proof of causation.
+- Model confidence values are not guaranteed to represent calibrated probabilities.
+- Employee attrition predictions should be used only as decision-support information.
+- HR decisions must involve appropriate human review and organizational context.
+
+The platform should not be used as the sole basis for employment, promotion, termination, or other consequential decisions.
+
+---
 
 ## 🔮 Future Enhancements
 
-- Integration with live HR databases
-- Advanced employee retention recommendations
-- Automated HR reporting
-- Model performance monitoring
-- Model retraining and continuous evaluation
-- Enhanced prediction explainability
+- Integration with live HR databases.
+- Advanced employee retention recommendations.
+- Automated HR reporting.
+- Model performance monitoring.
+- Periodic model retraining.
+- Enhanced explainability and model comparison.
+- Additional workforce analytics.
+- Improved prediction monitoring and evaluation.
+
+---
 
 ## 👨‍💻 Author
 
@@ -428,7 +549,10 @@ python -m uvicorn main:app --reload
 B.Tech – Information Technology
 
 - GitHub: [SandeepRajkt](https://github.com/SandeepRajkt)
+- Project Repository: [Employee Attrition Intelligence](https://github.com/SandeepRajkt/Employee-Attrition-Intelligence)
 
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
+
+**Built with Python, Machine Learning, Explainable AI, Power BI, and FastAPI.**
