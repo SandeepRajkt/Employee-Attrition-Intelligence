@@ -1,11 +1,11 @@
-from fastapi import FastAPI
+
+from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse
-from fastapi import Request
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 
-import pickle
+import joblib
 import pandas as pd
 import os
 from huggingface_hub import hf_hub_download
@@ -29,17 +29,10 @@ app = FastAPI(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 MODEL_REPO = "Sandeep-KT/employee-attrition-model"
-MODEL_FILENAME = "employee_models.pkl"
+MODEL_FILENAME = "employee_models_optimized.pkl"
 
-TEMPLATE_DIR = os.path.join(
-    BASE_DIR,
-    "templates"
-)
-
-STATIC_DIR = os.path.join(
-    BASE_DIR,
-    "static"
-)
+TEMPLATE_DIR = os.path.join(BASE_DIR, "templates")
+STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 
 # =========================================================
@@ -78,11 +71,11 @@ else:
 
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(
-        "Employee model file not found."
+        f"Employee model file not found: {MODEL_PATH}"
     )
 
-with open(MODEL_PATH, "rb") as file:
-    model_data = pickle.load(file)
+# Load compressed Joblib model bundle
+model_data = joblib.load(MODEL_PATH)
 
 print("Employee models loaded successfully!")
 
@@ -119,8 +112,9 @@ feature_columns = model_data["feature_columns"]
 
 print("======================================")
 print("Employee Analytics AI")
-print("Pickle loaded successfully!")
+print("Joblib loaded successfully!")
 print("Number of features:", len(feature_columns))
+print("Random Forest trees:", len(model_ran.estimators_))
 print("======================================")
 
 
@@ -131,39 +125,22 @@ print("======================================")
 class EmployeeData(BaseModel):
 
     Age: float
-
     Gender: str
-
     Education_Level: str
-
     Job_Level: float
-
     Department: str
-
     Years_at_Company: float
-
     Years_in_Current_Role: float
-
     Years_since_Promotion: float
-
     Monthly_Hours: float
-
     Job_Satisfaction: float
-
     Performance_Score: float
-
     Overtime: str
-
     Work_Life_Balance: float
-
     Distance_From_Home: float
-
     Previous_Companies: float
-
     Training_Hours: float
-
     Projects_Completed: float
-
     Salary: float
 
 
@@ -225,9 +202,7 @@ async def predict_employee(data: EmployeeData):
 
     try:
 
-        # Convert input to dictionary
         input_data = data.model_dump()
-
 
         # ---------------------------------------------
         # LABEL ENCODING

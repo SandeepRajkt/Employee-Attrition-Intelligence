@@ -7,3 +7,6 @@ employee_models.pkl
 __pycache__/
 *.pyc
 HR_Analytics_Backup.pbix
+employee_models_optimized.pkl
+random_forest_small.pklsa
+notebooks/random_forest_small.pkl
