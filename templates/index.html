@@ -4,39 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F2E9">
+
     <title>PeopleAI | Employee Attrition Intelligence</title>
 
-    <link rel="stylesheet" href="/static/style.css?v=3">
+    <link rel="stylesheet" href="/static/style.css?v=7">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Background glow effects -->
     <div class="background-glow glow-one"></div>
     <div class="background-glow glow-two"></div>
-    <div class="background-glow glow-three"></div>
 
     <div class="app-container">
 
-        <!-- Sidebar -->
+        <!-- SIDEBAR -->
         <aside class="sidebar glass">
 
-            <div class="brand">
+            <a class="brand" href="#dashboard" aria-label="PeopleAI home">
                 <div class="brand-icon">✦</div>
+
                 <div>
                     <h2>People<span>AI</span></h2>
                     <small>HR INTELLIGENCE PLATFORM</small>
                 </div>
-            </div>
+            </a>
 
-            <div class="sidebar-menu">
-                <p class="menu-heading">MAIN MENU</p>
+            <nav class="sidebar-menu" aria-label="Main navigation">
+
+                <p class="menu-heading">WORKSPACE</p>
 
                 <a href="#dashboard" class="menu-item active">
-                    <span>⌂</span> Dashboard
+                    <span>⌂</span> Overview
                 </a>
 
                 <a href="#employee-form" class="menu-item">
@@ -46,31 +50,46 @@
                 <a href="#prediction-results" class="menu-item">
                     <span>▤</span> Predictions
                 </a>
-            </div>
+
+                <a href="#shap-explanation" class="menu-item">
+                    <span>✧</span> SHAP Insights
+                </a>
+
+            </nav>
 
             <div class="sidebar-bottom">
+
                 <div class="system-status">
                     <span class="status-dot" id="status-dot"></span>
+
                     <div>
                         <strong>System Status</strong>
-                        <small id="api-status">Checking API...</small>
+                        <small id="api-status" aria-live="polite">Checking API...</small>
                     </div>
                 </div>
-                <p>Powered by Machine Learning</p>
-            </div>
 
+                <p>Powered by Machine Learning</p>
+
+            </div>
         </aside>
 
-        <!-- Main content -->
+
+        <!-- MAIN CONTENT -->
         <main class="main-content" id="dashboard">
 
-            <!-- Header -->
+            <!-- HEADER -->
             <header class="topbar">
+
                 <div>
                     <p class="eyebrow">HUMAN RESOURCE ANALYTICS</p>
-                    <h1>Employee Attrition <span>Intelligence</span></h1>
+
+                    <h1>
+                        Employee Attrition
+                        <span>Intelligence</span>
+                    </h1>
+
                     <p class="subtitle">
-                        Predict employee attrition using machine learning models.
+                        Understand workforce patterns with five machine learning models.
                     </p>
                 </div>
 
@@ -78,255 +97,618 @@
                     <span class="status-dot"></span>
                     AI POWERED PLATFORM
                 </div>
+
             </header>
 
-            <!-- Overview -->
-            <section class="overview-grid">
 
-                <div class="overview-card glass">
-                    <div class="overview-icon">▦</div>
+            <!-- WELCOME -->
+            <section class="welcome-strip">
+
+                <div class="welcome-mark">✧</div>
+
+                <div>
+                    <strong>Make more informed people decisions.</strong>
+                    <p>Enter employee information to generate an attrition assessment.</p>
+                </div>
+
+                <span class="gold-sparkle">✦</span>
+
+            </section>
+
+
+            <!-- OVERVIEW -->
+            <section class="overview-grid" aria-label="Platform overview">
+
+                <article class="overview-card glass">
+                    <div class="overview-icon aqua-icon">▦</div>
+
                     <div>
                         <p>MACHINE LEARNING</p>
                         <h3>5 Models</h3>
-                        <small>Multiple model predictions</small>
+                        <small>Independent model predictions</small>
                     </div>
-                </div>
+                </article>
 
-                <div class="overview-card glass">
-                    <div class="overview-icon">◎</div>
+                <article class="overview-card glass">
+                    <div class="overview-icon gold-icon">◎</div>
+
                     <div>
                         <p>PROBLEM TYPE</p>
                         <h3>Classification</h3>
                         <small>Employee attrition prediction</small>
                     </div>
-                </div>
+                </article>
 
-                <div class="overview-card glass">
-                    <div class="overview-icon">✦</div>
+                <article class="overview-card glass">
+                    <div class="overview-icon navy-icon">✦</div>
+
                     <div>
                         <p>PREDICTION METHOD</p>
                         <h3>Majority Vote</h3>
                         <small>Combined model decisions</small>
                     </div>
-                </div>
+                </article>
 
             </section>
 
-            <!-- Employee form -->
+
+            <!-- EMPLOYEE FORM -->
             <section class="form-card glass" id="employee-form">
 
                 <div class="section-heading">
+
                     <div>
                         <p class="eyebrow">EMPLOYEE DATA</p>
                         <h2>Employee Analysis</h2>
-                        <p>Enter employee details to generate an attrition prediction.</p>
+                        <p>Complete the details below to assess the employee's attrition outcome.</p>
                     </div>
+
                     <span class="section-number">01</span>
+
                 </div>
 
-                <form id="prediction-form">
 
-                    <!-- Personal information -->
+                <form id="prediction-form" novalidate>
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="form-tools">
+
+                        <div class="form-tool-copy">
+                            <strong>Quick actions</strong>
+                            <span>Try a sample profile or start with a blank form.</span>
+                        </div>
+
+                        <div class="form-tool-buttons">
+
+                            <button type="button" id="sample-button" class="secondary-button">
+                                ✦ <span>Load Sample Employee</span>
+                            </button>
+
+                            <button type="reset" id="reset-button" class="secondary-button reset-button">
+                                ↻ <span>Reset Form</span>
+                            </button>
+
+                        </div>
+
+                        <div class="form-progress">
+
+                            <div class="progress-info">
+                                <span>Form completion</span>
+                                <strong id="progress-text">0 / 18 fields</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="progress-bar"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PERSONAL INFORMATION -->
                     <div class="form-section">
-                        <h3><span>01</span> Personal Information</h3>
+
+                        <div class="form-section-heading">
+
+                            <span class="section-icon">♙</span>
+
+                            <div>
+                                <h3>Personal Information</h3>
+                                <p>Basic employee profile details.</p>
+                            </div>
+
+                            <span class="section-tag">01</span>
+
+                        </div>
 
                         <div class="form-grid">
 
                             <div class="form-group">
-                                <label for="Age">Age</label>
-                                <input type="number" id="Age" name="Age" min="18" max="100" placeholder="Enter age" required>
+                                <label for="Age">Age <span class="required-star">*</span></label>
+                                <input type="number" id="Age" name="Age" min="18" max="100" step="1" placeholder="e.g. 29" required>
+                                <small class="field-help">Employee age in years.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Gender">Gender</label>
+                                <label for="Gender">Gender <span class="required-star">*</span></label>
                                 <select id="Gender" name="Gender" required>
                                     <option value="">Select gender</option>
                                 </select>
+                                <small class="field-help">Choose the available category.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Education_Level">Education Level</label>
+                                <label for="Education_Level">Education Level <span class="required-star">*</span></label>
                                 <select id="Education_Level" name="Education_Level" required>
                                     <option value="">Select education</option>
                                 </select>
+                                <small class="field-help">Highest recorded education level.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Department">Department</label>
+                                <label for="Department">Department <span class="required-star">*</span></label>
                                 <select id="Department" name="Department" required>
                                     <option value="">Select department</option>
                                 </select>
+                                <small class="field-help">Employee's current department.</small>
                             </div>
 
                         </div>
+
                     </div>
 
-                    <!-- Employment details -->
+
+                    <!-- EMPLOYMENT DETAILS -->
                     <div class="form-section">
-                        <h3><span>02</span> Employment Details</h3>
+
+                        <div class="form-section-heading">
+
+                            <span class="section-icon gold-section-icon">▤</span>
+
+                            <div>
+                                <h3>Employment Details</h3>
+                                <p>Role history, experience and compensation.</p>
+                            </div>
+
+                            <span class="section-tag">02</span>
+
+                        </div>
 
                         <div class="form-grid">
 
                             <div class="form-group">
-                                <label for="Job_Level">Job Level</label>
-                                <input type="number" id="Job_Level" name="Job_Level" min="1" max="5" placeholder="Enter job level" required>
+                                <label for="Job_Level">Job Level <span class="required-star">*</span></label>
+                                <input type="number" id="Job_Level" name="Job_Level" min="1" max="5" step="1" placeholder="1–5" required>
+                                <small class="field-help">Enter the employee's job level.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Years_at_Company">Years at Company</label>
-                                <input type="number" id="Years_at_Company" name="Years_at_Company" min="0" placeholder="Enter years" required>
+                                <label for="Years_at_Company">Years at Company <span class="required-star">*</span></label>
+                                <input type="number" id="Years_at_Company" name="Years_at_Company" min="0" max="60" step="1" placeholder="e.g. 4" required>
+                                <small class="field-help">Total tenure at this company.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Years_in_Current_Role">Years in Current Role</label>
-                                <input type="number" id="Years_in_Current_Role" name="Years_in_Current_Role" min="0" placeholder="Enter years" required>
+                                <label for="Years_in_Current_Role">Years in Current Role <span class="required-star">*</span></label>
+                                <input type="number" id="Years_in_Current_Role" name="Years_in_Current_Role" min="0" max="60" step="1" placeholder="e.g. 2" required>
+                                <small class="field-help">Time spent in the current role.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Years_since_Promotion">Years Since Promotion</label>
-                                <input type="number" id="Years_since_Promotion" name="Years_since_Promotion" min="0" placeholder="Enter years" required>
+                                <label for="Years_since_Promotion">Years Since Promotion <span class="required-star">*</span></label>
+                                <input type="number" id="Years_since_Promotion" name="Years_since_Promotion" min="0" max="60" step="1" placeholder="e.g. 1" required>
+                                <small class="field-help">Years since the last promotion.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Previous_Companies">Previous Companies</label>
-                                <input type="number" id="Previous_Companies" name="Previous_Companies" min="0" placeholder="Enter count" required>
+                                <label for="Previous_Companies">Previous Companies <span class="required-star">*</span></label>
+                                <input type="number" id="Previous_Companies" name="Previous_Companies" min="0" max="50" step="1" placeholder="e.g. 2" required>
+                                <small class="field-help">Number of previous employers.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Salary">Monthly Salary</label>
-                                <input type="number" id="Salary" name="Salary" min="0" placeholder="Enter salary" required>
+                                <label for="Salary">Monthly Salary <span class="required-star">*</span></label>
+
+                                <div class="input-with-prefix">
+                                    <span>₹</span>
+                                    <input type="number" id="Salary" name="Salary" min="0" step="1" placeholder="e.g. 55000" required>
+                                </div>
+
+                                <small class="field-help">Enter the monthly salary in the dataset's currency.</small>
                             </div>
 
                         </div>
+
                     </div>
 
-                    <!-- Performance and work environment -->
+
+                    <!-- PERFORMANCE AND WORK ENVIRONMENT -->
                     <div class="form-section">
-                        <h3><span>03</span> Performance & Work Environment</h3>
+
+                        <div class="form-section-heading">
+
+                            <span class="section-icon aqua-section-icon">✧</span>
+
+                            <div>
+                                <h3>Performance &amp; Work Environment</h3>
+                                <p>Work patterns, satisfaction and development.</p>
+                            </div>
+
+                            <span class="section-tag">03</span>
+
+                        </div>
 
                         <div class="form-grid">
 
                             <div class="form-group">
-                                <label for="Monthly_Hours">Monthly Working Hours</label>
-                                <input type="number" id="Monthly_Hours" name="Monthly_Hours" min="0" placeholder="Enter hours" required>
+                                <label for="Monthly_Hours">Monthly Working Hours <span class="required-star">*</span></label>
+                                <input type="number" id="Monthly_Hours" name="Monthly_Hours" min="0" max="744" step="1" placeholder="e.g. 180" required>
+                                <small class="field-help">Total working hours per month.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Job_Satisfaction">Job Satisfaction (1–5)</label>
-                                <input type="number" id="Job_Satisfaction" name="Job_Satisfaction" min="1" max="5" placeholder="Enter rating" required>
+                                <label for="Job_Satisfaction">Job Satisfaction <span class="required-star">*</span></label>
+                                <select id="Job_Satisfaction" name="Job_Satisfaction" required>
+                                    <option value="">Select rating (1–5)</option>
+                                    <option value="1">1 — Very low</option>
+                                    <option value="2">2 — Low</option>
+                                    <option value="3">3 — Average</option>
+                                    <option value="4">4 — High</option>
+                                    <option value="5">5 — Very high</option>
+                                </select>
+                                <small class="field-help">Use the 1–5 rating scale in your dataset.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Performance_Score">Performance Score (1–5)</label>
-                                <input type="number" id="Performance_Score" name="Performance_Score" min="1" max="5" placeholder="Enter score" required>
+                                <label for="Performance_Score">Performance Score <span class="required-star">*</span></label>
+                                <select id="Performance_Score" name="Performance_Score" required>
+                                    <option value="">Select score (1–5)</option>
+                                    <option value="1">1 — Very low</option>
+                                    <option value="2">2 — Low</option>
+                                    <option value="3">3 — Average</option>
+                                    <option value="4">4 — High</option>
+                                    <option value="5">5 — Very high</option>
+                                </select>
+                                <small class="field-help">Employee performance rating.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Overtime">Overtime</label>
+                                <label for="Overtime">Overtime <span class="required-star">*</span></label>
                                 <select id="Overtime" name="Overtime" required>
                                     <option value="">Select option</option>
                                 </select>
+                                <small class="field-help">Whether the employee works overtime.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Work_Life_Balance">Work Life Balance (1–5)</label>
-                                <input type="number" id="Work_Life_Balance" name="Work_Life_Balance" min="1" max="5" placeholder="Enter rating" required>
+                                <label for="Work_Life_Balance">Work-Life Balance <span class="required-star">*</span></label>
+                                <select id="Work_Life_Balance" name="Work_Life_Balance" required>
+                                    <option value="">Select rating (1–5)</option>
+                                    <option value="1">1 — Very poor</option>
+                                    <option value="2">2 — Poor</option>
+                                    <option value="3">3 — Average</option>
+                                    <option value="4">4 — Good</option>
+                                    <option value="5">5 — Excellent</option>
+                                </select>
+                                <small class="field-help">Employee's work-life balance rating.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Distance_From_Home">Distance From Home</label>
-                                <input type="number" id="Distance_From_Home" name="Distance_From_Home" min="0" placeholder="Enter distance" required>
+                                <label for="Distance_From_Home">Distance From Home <span class="required-star">*</span></label>
+                                <input type="number" id="Distance_From_Home" name="Distance_From_Home" min="0" step="any" placeholder="e.g. 10" required>
+                                <small class="field-help">Use the same distance unit as your dataset.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Training_Hours">Training Hours</label>
-                                <input type="number" id="Training_Hours" name="Training_Hours" min="0" placeholder="Enter hours" required>
+                                <label for="Training_Hours">Training Hours <span class="required-star">*</span></label>
+                                <input type="number" id="Training_Hours" name="Training_Hours" min="0" step="any" placeholder="e.g. 20" required>
+                                <small class="field-help">Training hours completed.</small>
                             </div>
 
                             <div class="form-group">
-                                <label for="Projects_Completed">Projects Completed</label>
-                                <input type="number" id="Projects_Completed" name="Projects_Completed" min="0" placeholder="Enter count" required>
+                                <label for="Projects_Completed">Projects Completed <span class="required-star">*</span></label>
+                                <input type="number" id="Projects_Completed" name="Projects_Completed" min="0" step="1" placeholder="e.g. 5" required>
+                                <small class="field-help">Number of completed projects.</small>
                             </div>
 
                         </div>
+
                     </div>
 
-                    <!-- Actions -->
+
+                    <!-- FORM MESSAGE -->
+                    <div class="form-message" id="form-message" role="alert" aria-live="polite"></div>
+
+
+                    <!-- FORM ACTIONS -->
                     <div class="form-actions">
-                        <p>All 18 employee features are required.</p>
+
+                        <p>
+                            <span class="required-star">*</span>
+                            All 18 employee features are required.
+                        </p>
 
                         <button type="submit" class="predict-button" id="predict-button">
-                            Predict Attrition <span>→</span>
+                            <span>Predict Attrition</span>
+                            <span class="button-arrow">→</span>
                         </button>
+
                     </div>
 
                 </form>
 
             </section>
 
-            <!-- Loading -->
-            <section class="loading glass hidden" id="loading">
+
+            <!-- LOADING -->
+            <section class="loading glass hidden" id="loading" aria-live="polite">
+
                 <div class="spinner"></div>
+
                 <div>
                     <h3>Analysing Employee Data</h3>
-                    <p>Our machine learning models are generating predictions...</p>
+                    <p>Five machine learning models and SHAP are analysing the employee profile...</p>
                 </div>
+
             </section>
 
-            <!-- Results -->
+
+            <!-- PREDICTION RESULTS -->
             <section class="result-section glass hidden" id="prediction-results">
 
                 <div class="section-heading">
+
                     <div>
                         <p class="eyebrow">AI PREDICTION REPORT</p>
                         <h2>Prediction Results</h2>
-                        <p>Results generated by five classification models.</p>
+                        <p>Review the individual model outputs and majority decision.</p>
                     </div>
+
                     <span class="section-number">02</span>
+
                 </div>
 
+
+                <!-- FINAL RESULT -->
                 <div class="final-result" id="final-result">
+
+                    <div class="result-symbol" id="result-symbol">✦</div>
+
                     <p>FINAL MAJORITY VOTE</p>
+
                     <h2 id="prediction-result">--</h2>
-                    <small id="prediction-description">Prediction summary will appear here.</small>
+
+                    <small id="prediction-description">
+                        Prediction summary will appear here.
+                    </small>
+
                 </div>
 
+
+                <!-- VOTE COUNTS -->
                 <div class="vote-grid">
 
-                    <div class="vote-card">
+                    <article class="vote-card leave-vote">
                         <span>ATTRITION VOTES</span>
                         <h2 id="yes-count">0</h2>
-                        <small>Models predicting employee will leave</small>
-                    </div>
+                        <small>Models predicting the employee may leave</small>
+                    </article>
 
-                    <div class="vote-card">
+                    <article class="vote-card stay-vote">
                         <span>STAY VOTES</span>
                         <h2 id="no-count">0</h2>
-                        <small>Models predicting employee will stay</small>
+                        <small>Models predicting the employee may stay</small>
+                    </article>
+
+                </div>
+
+
+                <!-- VOTING ANALYTICS -->
+                <div class="mini-dashboard" aria-label="Prediction voting analytics">
+
+                    <div class="mini-dashboard-heading">
+
+                        <div>
+                            <p class="eyebrow">MODEL INSIGHTS</p>
+                            <h3>Voting Analytics</h3>
+
+                            <p>
+                                Explore model agreement, confidence and prediction distribution.
+                            </p>
+                        </div>
+
+                        <span class="analytics-badge">LIVE RESULTS</span>
+
                     </div>
 
+
+                    <!-- ANALYTICS METRICS -->
+                    <div class="analytics-metrics">
+
+                        <article class="analytics-metric">
+                            <span>Model Agreement</span>
+                            <strong id="analytics-agreement">—</strong>
+                            <small>Models supporting the majority decision</small>
+                        </article>
+
+                        <article class="analytics-metric">
+                            <span>Confidence Coverage</span>
+                            <strong id="confidence-coverage">—</strong>
+                            <small id="confidence-coverage-detail">
+                                Waiting for prediction
+                            </small>
+                        </article>
+
+                        <article class="analytics-metric">
+                            <span>Highest Stay Confidence</span>
+                            <strong id="highest-stay-confidence">—</strong>
+                            <small id="highest-stay-model">Waiting for prediction</small>
+                        </article>
+
+                        <article class="analytics-metric">
+                            <span>Highest Leave Confidence</span>
+                            <strong id="highest-leave-confidence">—</strong>
+                            <small id="highest-leave-model">Waiting for prediction</small>
+                        </article>
+
+                    </div>
+
+
+                    <!-- PREDICTION DISTRIBUTION -->
+                    <div class="distribution-panel">
+
+                        <div class="distribution-title">
+                            <strong>Prediction Distribution</strong>
+
+                            <span id="distribution-summary">
+                                Waiting for prediction
+                            </span>
+                        </div>
+
+                        <div class="distribution-track"
+                             role="img"
+                             aria-label="Model prediction distribution">
+
+                            <div class="distribution-leave" id="distribution-leave"></div>
+
+                            <div class="distribution-stay" id="distribution-stay"></div>
+
+                        </div>
+
+                        <div class="distribution-legend">
+
+                            <span>
+                                <i class="legend-dot leave-dot"></i>
+                                Leave
+                            </span>
+
+                            <span>
+                                <i class="legend-dot stay-dot"></i>
+                                Stay
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIDENCE EXPLANATION -->
+                    <p class="analytics-note">
+                        Model confidence scores represent the probability outputs
+                        provided by supported models. They are estimates, not guarantees
+                        of an employee's actual outcome.
+                    </p>
+
                 </div>
 
+
+                <!-- INDIVIDUAL MODEL PREDICTIONS -->
                 <div class="model-heading">
-                    <h3>Individual Model Predictions</h3>
-                    <p>Comparison of all five model outputs.</p>
+
+                    <div>
+                        <h3>Individual Model Predictions</h3>
+                        <p>Comparison of all five model outputs.</p>
+                    </div>
+
+                    <span class="model-count">5 MODELS</span>
+
                 </div>
+
 
                 <div class="model-results" id="model-results"></div>
 
+
+                <!-- SHAP EXPLAINABILITY -->
+                <section class="shap-section" id="shap-explanation">
+
+                    <div class="shap-heading">
+
+                        <div>
+                            <p class="eyebrow">MODEL EXPLAINABILITY</p>
+                            <h3>SHAP Feature Impact</h3>
+                            <p>
+                                Understand which employee attributes influenced
+                                the Random Forest prediction.
+                            </p>
+                        </div>
+
+                        <span class="shap-badge">SHAP ANALYSIS</span>
+
+                    </div>
+
+
+                    <!-- SHAP MODEL SUMMARY -->
+                    <div class="shap-summary" id="shap-summary">
+                        SHAP explanation will appear after prediction.
+                    </div>
+
+
+                    <!-- SHAP LEGEND -->
+                    <div class="shap-legend">
+
+                        <span>
+                            <i class="shap-legend-dot positive"></i>
+                            Pushes towards Leave
+                        </span>
+
+                        <span>
+                            <i class="shap-legend-dot negative"></i>
+                            Pushes towards Stay
+                        </span>
+
+                    </div>
+
+
+                    <!-- SHAP FEATURE CONTRIBUTIONS -->
+                    <div class="shap-feature-list" id="shap-feature-list">
+
+                        <p class="shap-empty">
+                            Submit an employee profile to view its feature contributions.
+                        </p>
+
+                    </div>
+
+
+                    <!-- SHAP DISCLAIMER -->
+                    <p class="shap-note">
+                        SHAP values explain the Random Forest model's output.
+                        Positive contributions push towards Leave, while negative
+                        contributions push towards Stay. These values are not
+                        percentages, proof of causation, or explanations of the
+                        final five-model majority vote.
+                    </p>
+
+                </section>
+
+
+                <!-- DISCLAIMER -->
+                <p class="result-disclaimer">
+                    This result is a model-generated estimate, not a certainty
+                    or a substitute for a fair, human-led HR review.
+                    Do not use it as the sole basis for employment decisions.
+                </p>
+
             </section>
 
-            <!-- Footer -->
+
+            <!-- FOOTER -->
             <footer>
                 <p>© 2026 PeopleAI | Employee Attrition Intelligence</p>
-                <p>Powered by Machine Learning</p>
+                <p>Built with FastAPI &amp; Machine Learning</p>
             </footer>
 
         </main>
 
     </div>
 
-    <script src="/static/script.js?v=3"></script>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="/static/script.js?v=7"></script>
 
 </body>
 </html>
